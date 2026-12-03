@@ -159,7 +159,13 @@ blockquote footer { margin-top: var(--space-sm); font-size: var(--text-sm); colo
 .clip.is-playing .clip__still { opacity: 0; }
 .clip.is-playing.is-ended .clip__still { opacity: 1; }
 .clip { position: relative; }
-.clip__toggle { position: absolute; right: var(--space-md); bottom: var(--space-md); z-index: var(--z-raised); min-height: 44px; background: var(--color-paper); }
+.clip__toggle { position: absolute; right: var(--space-md); bottom: var(--space-md); z-index: var(--z-raised); display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid color-mix(in oklab, var(--color-paper) 45%, transparent); border-radius: 50%; background: color-mix(in oklab, var(--color-ink) 38%, transparent); color: var(--color-paper); cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background-color var(--dur-short) var(--ease-out); }
+.clip__toggle:hover { background: color-mix(in oklab, var(--color-ink) 58%, transparent); }
+.clip__toggle:active { transform: scale(0.96); }
+.clip__toggle:focus-visible { outline: 2px solid var(--color-paper); outline-offset: 3px; }
+.clip__toggle svg { width: 20px; height: 20px; fill: currentColor; }
+.clip__toggle .i-play, .clip.is-held .clip__toggle .i-pause { display: none; }
+.clip.is-held .clip__toggle .i-play { display: block; }
 html:not(.js) .clip__toggle { display: none; }
 @media (prefers-reduced-motion: reduce) { .clip__toggle { display: none; } }
 
