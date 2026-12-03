@@ -98,7 +98,7 @@
       <div class="case__title" data-reveal><h2 id="p-gorin-t">Villa Gorín</h2><p class="case__place">Vista Cana. República Dominicana</p></div>
       <div class="case__body" data-reveal style="--i:1"><p>Arquitectura minimalista mediterránea: volúmenes blancos y puros, celosías cerámicas recortadas en arco y una sola planta que se organiza alrededor de un patio abierto a la piscina.</p><p class="scope">Diseño, proyecto ejecutivo y obra.</p><dl class="spec"><dt>Programa</dt><dd>Vivienda unifamiliar en una planta</dd><dt>Dormitorios</dt><dd>3 + dormitorio de servicio</dd><dt>Día</dt><dd>Salón 35,50 m², comedor 17,22 m², cocina 24,50 m²</dd><dt>Exterior</dt><dd>Piscina, barbacoa cubierta y parking para dos coches</dd></dl></div>
     </header>
-    <div class="grid gallery"><figure class="ph s12 h-xl clip"><a href="img/gorin-fachada.jpg" data-lb data-group="gorin" data-cap="Villa Gorín, fachada principal con celosía y garaje abierto al jardín"><video class="clip__video" src="video/gorin-dron.mp4" poster="video/gorin-dron-poster.jpg" muted playsinline preload="metadata" aria-hidden="true"></video><img class="clip__still" src="img/gorin-fachada-video.jpg" width="1560" height="877" alt="Villa Gorín, fachada principal con celosía y garaje abierto al jardín" loading="lazy" decoding="async"></a></figure><figure class="ph s7 h-l plan"><a href="img/gorin-planta.jpg" data-lb data-group="gorin" data-cap="Villa Gorín, planta"><img src="img/gorin-planta.jpg" width="1800" height="1423" alt="Villa Gorín, planta" loading="lazy" decoding="async"></a><figcaption>Planta.</figcaption></figure><figure class="ph s5 h-l"><a href="img/gorin-obra.jpg" data-lb data-group="gorin" data-cap="Villa Gorín en construcción"><img src="img/gorin-obra.jpg" width="1079" height="1345" alt="Villa Gorín en construcción" loading="lazy" decoding="async"></a><figcaption>En obra.</figcaption></figure></div>
+    <div class="grid gallery"><figure class="ph s12 h-xl clip"><a href="img/gorin-fachada.jpg" data-lb data-group="gorin" data-cap="Villa Gorín, fachada principal con celosía y garaje abierto al jardín"><video class="clip__video" src="video/gorin-dron.mp4" poster="video/gorin-dron-poster.jpg" muted playsinline preload="metadata" aria-hidden="true"></video><img class="clip__still" src="img/gorin-fachada-video.jpg" width="1560" height="877" alt="Villa Gorín, fachada principal con celosía y garaje abierto al jardín" loading="lazy" decoding="async"></a><button class="btn btn--quiet clip__toggle" type="button">Pausar</button></figure><figure class="ph s7 h-l plan"><a href="img/gorin-planta.jpg" data-lb data-group="gorin" data-cap="Villa Gorín, planta"><img src="img/gorin-planta.jpg" width="1800" height="1423" alt="Villa Gorín, planta" loading="lazy" decoding="async"></a><figcaption>Planta.</figcaption></figure><figure class="ph s5 h-l"><a href="img/gorin-obra.jpg" data-lb data-group="gorin" data-cap="Villa Gorín en construcción"><img src="img/gorin-obra.jpg" width="1079" height="1345" alt="Villa Gorín en construcción" loading="lazy" decoding="async"></a><figcaption>En obra.</figcaption></figure></div>
   </div>
 </section>
 <section class="case band" id="p-panorama" aria-labelledby="p-panorama-t">
@@ -311,15 +311,24 @@
 {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.clip').forEach((fig) => {
-    const v = fig.querySelector('video');
+    const v = fig.querySelector('video'), btn = fig.querySelector('.clip__toggle');
     if (still || !v) { fig.classList.add('is-ended'); return; }
     fig.classList.add('is-playing');
-    v.addEventListener('ended', () => fig.classList.add('is-ended'));
-    v.addEventListener('error', () => fig.classList.add('is-ended'));
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { io.disconnect(); v.preload = 'auto'; const p = v.play(); if (p) p.catch(() => fig.classList.add('is-ended')); }
-    }, { threshold: 0.45 });
-    io.observe(fig);
+    const st = { seen: false, hover: false, focus: false, held: false, phase: 'idle', timer: 0 };
+    const running = () => st.seen && !st.hover && !st.focus && !st.held;
+    const later = (fn, ms) => { clearTimeout(st.timer); st.timer = setTimeout(fn, ms); };
+    const go = () => {
+      if (!running()) { v.pause(); clearTimeout(st.timer); return; }
+      if (st.phase === 'idle' || st.phase === 'play') { st.phase = 'play'; v.preload = 'auto'; const p = v.play(); if (p) p.catch(() => {}); }
+      else if (st.phase === 'hold') later(restart, 1800);
+      else if (st.phase === 'fade') later(() => { st.phase = 'play'; go(); }, 1200);
+    };
+    const restart = () => { v.currentTime = 0; st.phase = 'fade'; fig.classList.remove('is-ended'); go(); };
+    v.addEventListener('ended', () => { st.phase = 'hold'; fig.classList.add('is-ended'); go(); });
+    v.addEventListener('error', () => { fig.classList.add('is-ended'); fig.classList.remove('is-playing'); });
+    btn.addEventListener('click', () => { st.held = !st.held; btn.textContent = st.held ? 'Reproducir' : 'Pausar'; go(); });
+    [['pointerenter', 'hover', true], ['pointerleave', 'hover', false], ['focusin', 'focus', true], ['focusout', 'focus', false]].forEach(([t, k, val]) => fig.addEventListener(t, () => { st[k] = val; go(); }));
+    new IntersectionObserver(([e]) => { st.seen = e.isIntersecting; go(); }, { threshold: 0.35 }).observe(fig);
   });
 }
 </script>

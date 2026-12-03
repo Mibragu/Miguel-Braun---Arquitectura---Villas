@@ -151,6 +151,10 @@ blockquote footer { margin-top: var(--space-sm); font-size: var(--text-sm); colo
 .js .ph.clip img.clip__still { animation: none; transform: none; transition: opacity 1200ms var(--ease-in-out); }
 .clip.is-playing .clip__still { opacity: 0; }
 .clip.is-playing.is-ended .clip__still { opacity: 1; }
+.clip { position: relative; }
+.clip__toggle { position: absolute; right: var(--space-md); bottom: var(--space-md); z-index: var(--z-raised); min-height: 44px; background: var(--color-paper); }
+html:not(.js) .clip__toggle { display: none; }
+@media (prefers-reduced-motion: reduce) { .clip__toggle { display: none; } }
 
 /* one reveal: heads and text arrive once */
 .js [data-reveal] { opacity: 0; transform: translateY(12px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: calc(var(--i, 0) * 60ms); }
