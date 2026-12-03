@@ -10,6 +10,17 @@
 </head>
 <body id="top">
 <a class="skip" href="#main">Saltar al contenido</a>
+
+<section class="opening" aria-label="Miguel Braun Arquitectura">
+  <div class="opening__stage">
+    <img class="orbit__img" src="img/panorama-piscina.jpg" width="1800" height="1277" alt="Villas en Panorama, piscina y vistas a la bahía de Málaga al anochecer">
+    <div class="intro__logo">
+      <img src="img/intro-logo.png" width="390" height="373" alt="Miguel Braun Arquitectura" fetchpriority="high">
+      <img class="intro__persona" src="img/intro-persona.png" width="32" height="95" alt="">
+    </div>
+    <p class="orbit__cap">Villas en Panorama, Málaga<small>Arquitectura cubista de geometrías puras.</small></p>
+  </div>
+</section>
 <header class="nav">
   <div class="container nav__in">
     <a class="brand" href="#top" aria-label="Miguel Braun Arquitectura, inicio"><img src="img/marca.png" width="384" height="210" alt=""><span>Miguel Braun Arquitectura</span></a>
@@ -99,7 +110,7 @@
       <div class="case__title" data-reveal><h2 id="p-panorama-t">Villas en Panorama</h2><p class="case__place">Calle Panorama, Málaga</p></div>
       <div class="case__body" data-reveal style="--i:1"><p>Tres viviendas unifamiliares en ladera, con interiores de madera clara y piedra y grandes ventanales orientados a la bahía de Málaga.</p></div>
     </header>
-    <div class="grid gallery"><figure class="ph s12 h-xl"><a href="img/panorama-piscina.jpg" data-lb data-group="panorama" data-cap="Villas en Panorama, piscina y vistas a la bahía al anochecer"><img src="img/panorama-piscina.jpg" width="1800" height="1277" alt="Villas en Panorama, piscina y vistas a la bahía al anochecer" style="object-position: 70% 75%" loading="lazy" decoding="async"></a></figure><div class="note" data-reveal><h3>Arquitectura cubista de geometrías puras</h3><p>Volúmenes blancos que se apilan y vuelan sobre la ladera, matizados con madera y muros de piedra, y jardines que acompañan la pendiente hacia el mar.</p></div><figure class="ph s8 h-l"><a href="img/panorama-jardin.jpg" data-lb data-group="panorama" data-cap="Villas en Panorama, fachada al jardín y piscina"><img src="img/panorama-jardin.jpg" width="1672" height="941" alt="Villas en Panorama, fachada al jardín y piscina" loading="lazy" decoding="async"></a></figure><figure class="ph s7 h-l"><a href="img/panorama-acceso.jpg" data-lb data-group="panorama" data-cap="Villas en Panorama, acceso con escalinata y jardín"><img src="img/panorama-acceso.jpg" width="1672" height="941" alt="Villas en Panorama, acceso con escalinata y jardín" loading="lazy" decoding="async"></a></figure><figure class="ph s5 h-l"><a href="img/panorama-dormitorio.jpg" data-lb data-group="panorama" data-cap="Villa en Panorama, dormitorio"><img src="img/panorama-dormitorio.jpg" width="1160" height="1351" alt="Villa en Panorama, dormitorio" loading="lazy" decoding="async"></a></figure><figure class="ph s12 h-l"><a href="img/panorama-salon.jpg" data-lb data-group="panorama" data-cap="Villa en Panorama, salón y cocina"><img src="img/panorama-salon.jpg" width="1640" height="1350" alt="Villa en Panorama, salón y cocina" loading="lazy" decoding="async"></a></figure></div>
+    <div class="grid gallery"><figure class="ph s12 h-xl"><a href="img/panorama-jardin.jpg" data-lb data-group="panorama" data-cap="Villas en Panorama, fachada al jardín y piscina"><img src="img/panorama-jardin.jpg" width="1672" height="941" alt="Villas en Panorama, fachada al jardín y piscina" loading="lazy" decoding="async"></a></figure><div class="note" data-reveal><h3>Arquitectura cubista de geometrías puras</h3><p>Volúmenes blancos que se apilan y vuelan sobre la ladera, matizados con madera y muros de piedra, y jardines que acompañan la pendiente hacia el mar.</p></div><figure class="ph s8 h-l"><a href="img/panorama-acceso.jpg" data-lb data-group="panorama" data-cap="Villas en Panorama, acceso con escalinata y jardín"><img src="img/panorama-acceso.jpg" width="1672" height="941" alt="Villas en Panorama, acceso con escalinata y jardín" loading="lazy" decoding="async"></a></figure><figure class="ph s5 h-l"><a href="img/panorama-dormitorio.jpg" data-lb data-group="panorama" data-cap="Villa en Panorama, dormitorio"><img src="img/panorama-dormitorio.jpg" width="1160" height="1351" alt="Villa en Panorama, dormitorio" loading="lazy" decoding="async"></a></figure><figure class="ph s7 h-l"><a href="img/panorama-salon.jpg" data-lb data-group="panorama" data-cap="Villa en Panorama, salón y cocina"><img src="img/panorama-salon.jpg" width="1640" height="1350" alt="Villa en Panorama, salón y cocina" loading="lazy" decoding="async"></a></figure></div>
   </div>
 </section>
 <section class="case band" id="p-picon" aria-labelledby="p-picon-t">
@@ -207,6 +218,36 @@
   const nav = document.querySelector('.nav');
   const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 8);
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // intro: the figure walks into the arch; orbit: the camera turns towards the house
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const opening = document.querySelector('.opening'), persona = document.querySelector('.intro__persona');
+  const logo = document.querySelector('.intro__logo'), oimg = document.querySelector('.orbit__img'), ocap = document.querySelector('.orbit__cap');
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const ease = (t) => t * t * (3 - 2 * t);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    const r = opening.getBoundingClientRect();
+    const P = clamp(-r.top / Math.max(1, r.height - innerHeight));
+    const p = ease(clamp((P - 0.03) / 0.3));
+    const bob = Math.abs(Math.sin(p * Math.PI * 7)) * (1 - p);
+    persona.style.transform = `translate(${lerp(-260, 0, p)}%, ${-bob * 4}%) rotate(${(1 - p) * Math.sin(p * Math.PI * 14) * 2}deg)`;
+    const x = ease(clamp((P - 0.38) / 0.14));
+    logo.style.opacity = 1 - x;
+    logo.style.transform = `scale(${lerp(1, 0.94, x)})`;
+    const q = ease(clamp((P - 0.42) / 0.55));
+    const narrow = innerWidth < 640;
+    oimg.style.opacity = x;
+    oimg.style.transform = `translate3d(${lerp(narrow ? 14 : 8, narrow ? -14 : -9, q)}%, ${lerp(0, -4, q)}%, 0) rotateY(${lerp(24, 0, q)}deg) scale(${lerp(1.12, 1.38, q)})`;
+    ocap.style.opacity = clamp((q - 0.75) / 0.2);
+  };
+  if (!still) {
+    document.documentElement.classList.add('motion');
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+    addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); frame();
+  }
 
   // hero index: each row opens its house in the preview
   const rows = [...document.querySelectorAll('.index a')];

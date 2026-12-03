@@ -28,6 +28,20 @@ h1, h2, h3 { color: var(--color-ink); font-weight: 400; }
 h3 { font-size: var(--text-xl); line-height: 1.2; }
 small, figcaption, .meta { font-size: var(--text-sm); color: var(--color-muted); }
 
+/* opening: the logo, the figure walking in, then the camera turning to the house */
+.opening { background: var(--color-ink); color: var(--color-paper); }
+.opening__stage { position: relative; min-height: 100dvh; display: grid; place-items: center; overflow: clip; perspective: 1400px; }
+.opening__stage > * { grid-area: 1 / 1; }
+.motion .opening { height: 560dvh; }
+.motion .opening__stage { position: sticky; top: var(--nav-h); height: calc(100dvh - 2 * var(--nav-h)); min-height: 0; }
+.intro__logo { position: relative; z-index: var(--z-raised); width: clamp(200px, 26vw, 360px); aspect-ratio: 390 / 373; }
+.intro__logo > img:first-child { width: 100%; height: 100%; object-fit: contain; }
+.intro__persona { position: absolute; left: 51.795%; top: 31.367%; width: 8.205%; height: 25.469%; max-width: none; object-fit: fill; transform-origin: 50% 100%; }
+.orbit__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 78%; transform-origin: 66% 72%; backface-visibility: hidden; opacity: 0; }
+html:not(.motion) .orbit__img, html:not(.motion) .orbit__cap { display: none; }
+.orbit__cap { position: absolute; left: var(--gutter); bottom: var(--space-xl); z-index: var(--z-raised); margin: 0; padding: var(--space-sm) var(--space-md); background: var(--color-paper); color: var(--color-ink); font-size: var(--text-lg); opacity: 0; }
+.orbit__cap small { display: block; color: var(--color-ink-2); font-size: var(--text-sm); }
+
 /* nav */
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
 .skip:focus-visible { top: var(--space-md); }
