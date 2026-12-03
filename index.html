@@ -10,6 +10,14 @@
 </head>
 <body id="top">
 <a class="skip" href="#main">Saltar al contenido</a>
+<section class="film" aria-label="Miguel Braun Arquitectura, Villas en Panorama">
+  <div class="film__stage">
+    <img class="film__poster" src="video/f001.jpg" width="1440" height="810" alt="Villa en Panorama al atardecer, fachada al jardín y piscina" fetchpriority="high">
+    <canvas class="film__canvas" aria-hidden="true"></canvas>
+    <div class="film__veil" aria-hidden="true"></div>
+    <img class="film__logo" src="img/logo-blanco.png" width="390" height="373" alt="Miguel Braun Arquitectura">
+  </div>
+</section>
 <header class="nav">
   <div class="container nav__in">
     <a class="brand" href="#top" aria-label="Miguel Braun Arquitectura, inicio"><img src="img/marca.png" width="384" height="210" alt=""><span>Miguel Braun Arquitectura</span></a>
@@ -257,6 +265,45 @@
   const origin = (ev) => { const r = big.getBoundingClientRect(); big.style.transformOrigin = ((ev.clientX - r.left) / r.width * 100) + '% ' + ((ev.clientY - r.top) / r.height * 100) + '%'; };
   big.addEventListener('click', (ev) => { if (!stage.classList.contains('is-zoomed')) origin(ev); stage.classList.toggle('is-zoomed'); });
   big.addEventListener('pointermove', (ev) => { if (stage.classList.contains('is-zoomed')) origin(ev); });
+}
+</script>
+<script>
+{
+  const film = document.querySelector('.film');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (film && !still) {
+    document.documentElement.classList.add('film-on');
+    const cv = film.querySelector('.film__canvas'), ctx = cv.getContext('2d');
+    const logo = film.querySelector('.film__logo'), veil = film.querySelector('.film__veil');
+    const N = 96, frames = new Array(N);
+    const src = (i) => 'video/f' + String(i + 1).padStart(3, '0') + '.jpg';
+    let cur = -1, want = 0, ticking = false;
+    const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); cur = -1; draw(); };
+    const nearest = (i) => { for (let k = 0; k < N; k++) { if (frames[i - k] && frames[i - k].complete && frames[i - k].naturalWidth) return frames[i - k]; if (frames[i + k] && frames[i + k].complete && frames[i + k].naturalWidth) return frames[i + k]; } return null; };
+    const draw = () => {
+      const im = nearest(want); if (!im) return;
+      const W = cv.width, H = cv.height, s = Math.max(W / im.naturalWidth, H / im.naturalHeight);
+      const w = im.naturalWidth * s, h = im.naturalHeight * s;
+      ctx.drawImage(im, (W - w) * 0.45, (H - h) * 0.5, w, h); cur = want;
+    };
+    const frame = () => {
+      ticking = false;
+      const r = film.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+      const f = Math.min(1, p / 0.35);
+      logo.style.opacity = 1 - f;
+      logo.style.filter = 'blur(' + (f * 14).toFixed(1) + 'px)';
+      logo.style.transform = 'translate(-50%, -50%) scale(' + (1 + f * 0.06).toFixed(3) + ')';
+      veil.style.opacity = 1 - f;
+      want = Math.min(N - 1, Math.round(p * (N - 1)));
+      if (want !== cur) draw();
+    };
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+    for (let i = 0; i < N; i++) { const im = new Image(); im.decoding = 'async'; im.onload = () => { if (Math.abs(i - want) < 3) req(); }; im.src = src(i); frames[i] = im; }
+    addEventListener('scroll', req, { passive: true });
+    addEventListener('resize', size);
+    size(); frame();
+  }
 }
 </script>
 </body>
