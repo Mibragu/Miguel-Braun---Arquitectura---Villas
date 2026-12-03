@@ -242,6 +242,8 @@ html:not(.js) .clip__toggle { display: none; }
   .colophon__in { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 40rem) {
+  .brand span { font-size: var(--text-sm); }
+  .nav__in .btn { min-height: 44px; padding: 0 var(--space-md); }
   .s3, .s4, .s5, .note { grid-column: span 12; }
   .steps { grid-template-columns: minmax(0, 1fr); }
   .spec, .contact { grid-template-columns: minmax(0, 1fr); }
