@@ -106,6 +106,13 @@ blockquote { margin: 0; }
 blockquote p { font-size: var(--text-2xl); line-height: 1.25; color: var(--color-ink); font-style: italic; max-width: 30ch; }
 blockquote footer { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
 
+.tile--services { align-self: end; }
+.ph.natural > a { height: auto; aspect-ratio: 1672 / 941; }
+.tile--wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap-columns); align-items: start; }
+.tile--wide h3 { grid-column: 1 / -1; }
+.tile--wide blockquote { grid-column: 2; grid-row: 2 / span 2; align-self: center; }
+@media (max-width: 60rem) { .tile--wide { grid-template-columns: minmax(0, 1fr); } .tile--wide blockquote { grid-column: auto; grid-row: auto; } }
+
 /* a case */
 .case__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); margin-bottom: var(--space-2xl); }
 .case__title { grid-column: 1 / span 5; }
