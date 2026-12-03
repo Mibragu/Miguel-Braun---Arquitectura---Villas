@@ -98,7 +98,7 @@
       <div class="case__title" data-reveal><h2 id="p-gorin-t">Villa Gorín</h2><p class="case__place">Vista Cana. República Dominicana</p></div>
       <div class="case__body" data-reveal style="--i:1"><p>Arquitectura minimalista mediterránea: volúmenes blancos y puros, celosías cerámicas recortadas en arco y una sola planta que se organiza alrededor de un patio abierto a la piscina.</p><p class="scope">Diseño, proyecto ejecutivo y obra.</p><dl class="spec"><dt>Programa</dt><dd>Vivienda unifamiliar en una planta</dd><dt>Dormitorios</dt><dd>3 + dormitorio de servicio</dd><dt>Día</dt><dd>Salón 35,50 m², comedor 17,22 m², cocina 24,50 m²</dd><dt>Exterior</dt><dd>Piscina, barbacoa cubierta y parking para dos coches</dd></dl></div>
     </header>
-    <div class="grid gallery"><figure class="ph s12 h-xl"><a href="img/gorin-fachada.jpg" data-lb data-group="gorin" data-cap="Villa Gorín, fachada principal con celosía y garaje abierto al jardín"><img src="img/gorin-fachada.jpg" width="1560" height="1008" alt="Villa Gorín, fachada principal con celosía y garaje abierto al jardín" loading="lazy" decoding="async"></a></figure><figure class="ph s7 h-l plan"><a href="img/gorin-planta.jpg" data-lb data-group="gorin" data-cap="Villa Gorín, planta"><img src="img/gorin-planta.jpg" width="1800" height="1423" alt="Villa Gorín, planta" loading="lazy" decoding="async"></a><figcaption>Planta.</figcaption></figure><figure class="ph s5 h-l"><a href="img/gorin-obra.jpg" data-lb data-group="gorin" data-cap="Villa Gorín en construcción"><img src="img/gorin-obra.jpg" width="1079" height="1345" alt="Villa Gorín en construcción" loading="lazy" decoding="async"></a><figcaption>En obra.</figcaption></figure></div>
+    <div class="grid gallery"><figure class="ph s12 h-xl clip"><a href="img/gorin-fachada.jpg" data-lb data-group="gorin" data-cap="Villa Gorín, fachada principal con celosía y garaje abierto al jardín"><video class="clip__video" src="video/gorin-dron.mp4" poster="video/gorin-dron-poster.jpg" muted playsinline preload="metadata" aria-hidden="true"></video><img class="clip__still" src="img/gorin-fachada-video.jpg" width="1560" height="877" alt="Villa Gorín, fachada principal con celosía y garaje abierto al jardín" loading="lazy" decoding="async"></a></figure><figure class="ph s7 h-l plan"><a href="img/gorin-planta.jpg" data-lb data-group="gorin" data-cap="Villa Gorín, planta"><img src="img/gorin-planta.jpg" width="1800" height="1423" alt="Villa Gorín, planta" loading="lazy" decoding="async"></a><figcaption>Planta.</figcaption></figure><figure class="ph s5 h-l"><a href="img/gorin-obra.jpg" data-lb data-group="gorin" data-cap="Villa Gorín en construcción"><img src="img/gorin-obra.jpg" width="1079" height="1345" alt="Villa Gorín en construcción" loading="lazy" decoding="async"></a><figcaption>En obra.</figcaption></figure></div>
   </div>
 </section>
 <section class="case band" id="p-panorama" aria-labelledby="p-panorama-t">
@@ -305,6 +305,22 @@
     addEventListener('resize', size);
     size(); frame();
   }
+}
+</script>
+<script>
+{
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.clip').forEach((fig) => {
+    const v = fig.querySelector('video');
+    if (still || !v) { fig.classList.add('is-ended'); return; }
+    fig.classList.add('is-playing');
+    v.addEventListener('ended', () => fig.classList.add('is-ended'));
+    v.addEventListener('error', () => fig.classList.add('is-ended'));
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { io.disconnect(); v.preload = 'auto'; const p = v.play(); if (p) p.catch(() => fig.classList.add('is-ended')); }
+    }, { threshold: 0.45 });
+    io.observe(fig);
+  });
 }
 </script>
 </body>

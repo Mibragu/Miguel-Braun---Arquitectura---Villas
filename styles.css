@@ -144,6 +144,14 @@ blockquote footer { margin-top: var(--space-sm); font-size: var(--text-sm); colo
 }
 @keyframes zoom-in { from { transform: scale(1.18); } to { transform: scale(1); } }
 
+/* a clip: the drone film plays once, then dissolves into the sharp render */
+.clip > a > video, .clip > a > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.clip__video { display: none; }
+.clip.is-playing .clip__video { display: block; }
+.js .ph.clip img.clip__still { animation: none; transform: none; transition: opacity 1200ms var(--ease-in-out); }
+.clip.is-playing .clip__still { opacity: 0; }
+.clip.is-playing.is-ended .clip__still { opacity: 1; }
+
 /* one reveal: heads and text arrive once */
 .js [data-reveal] { opacity: 0; transform: translateY(12px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: calc(var(--i, 0) * 60ms); }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
