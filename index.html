@@ -22,7 +22,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
 <link rel="icon" type="image/png" sizes="512x512" href="img/favicon-512.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=20261203c">
+<link rel="stylesheet" href="styles.css?v=20261203d">
 </head>
 <body id="top">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -40,9 +40,42 @@
     <nav class="nav__links" aria-label="Principal">
       <a href="#estudio">Estudio</a><a href="#p-malaka">Proyectos</a><a href="#proceso">Cómo trabajamos</a>
       <a class="btn btn--quiet" href="#contacto">Escríbenos</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
     </nav>
   </div>
 </header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú" hidden>
+  <div class="container menu__top">
+    <a class="brand" href="#top" data-close aria-label="Miguel Braun Arquitectura, inicio"><img src="img/marca.png" width="384" height="210" alt=""><span>Miguel Braun Arquitectura</span></a>
+    <button class="menu-btn" type="button" data-close aria-label="Cerrar el menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <div class="container menu__body">
+    <ul class="menu__list">
+      <li><a href="#estudio" data-close>Estudio</a></li>
+      <li><a href="#p-malaka" data-close>Proyectos</a>
+        <ul class="menu__sub">
+          <li><a href="#p-malaka" data-close>Villa Malaka</a></li>
+          <li><a href="#p-lalava" data-close>Villa Lalava</a></li>
+          <li><a href="#p-oliva" data-close>Villa Oliva</a></li>
+          <li><a href="#p-gorin" data-close>Villa Gorín</a></li>
+          <li><a href="#p-panorama" data-close>Villas en Panorama</a></li>
+          <li><a href="#p-picon" data-close>Casa Octavio Picón</a></li>
+          <li><a href="#p-calllonga" data-close>Casa Cal Llonga</a></li>
+          <li><a href="#p-ibiza" data-close>Casa Nómadas</a></li>
+        </ul>
+      </li>
+      <li><a href="#render" data-close>Del render a la realidad</a></li>
+      <li><a href="#proceso" data-close>Cómo trabajamos</a></li>
+      <li><a href="#contacto" data-close>Contacto</a></li>
+    </ul>
+    <dl class="menu__contact">
+      <dt>Correo</dt><dd><a href="mailto:estudio@miguelbraun.com">estudio@miguelbraun.com</a></dd>
+      <dt>República Dominicana</dt><dd><a href="tel:+18097271223">+1 809 727 1223</a></dd>
+      <dt>España</dt><dd><a href="tel:+34626777752">+34 626 77 77 52</a></dd>
+      <dt>Instagram</dt><dd><a href="https://www.instagram.com/mbraunarquitectura/">@mbraunarquitectura</a></dd>
+    </dl>
+  </div>
+</div>
 <main id="main">
 
 <section class="hero" aria-labelledby="hero-t">
@@ -346,6 +379,28 @@
     [['pointerenter', 'hover', true], ['pointerleave', 'hover', false], ['focusin', 'focus', true], ['focusout', 'focus', false]].forEach(([t, k, val]) => fig.addEventListener(t, () => { st[k] = val; go(); }));
     new IntersectionObserver(([e]) => { st.seen = e.isIntersecting; go(); }, { threshold: 0.35 }).observe(fig);
   });
+}
+</script>
+<script>
+{
+  const menu = document.getElementById('menu');
+  const openBtn = document.querySelector('.nav .menu-btn');
+  if (menu && openBtn) {
+    const html = document.documentElement;
+    const open = () => {
+      menu.hidden = false; html.classList.add('menu-open'); openBtn.setAttribute('aria-expanded', 'true');
+      requestAnimationFrame(() => menu.classList.add('is-open'));
+      menu.querySelector('.menu__top [data-close].menu-btn').focus();
+    };
+    const close = (back) => {
+      menu.classList.remove('is-open'); html.classList.remove('menu-open'); openBtn.setAttribute('aria-expanded', 'false');
+      menu.hidden = true; if (back) openBtn.focus();
+    };
+    openBtn.addEventListener('click', open);
+    menu.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', () => close(el.tagName === 'BUTTON')));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) close(true); });
+    matchMedia('(min-width: 60.0625rem)').addEventListener('change', (m) => { if (m.matches && !menu.hidden) close(false); });
+  }
 }
 </script>
 </body>
