@@ -7,8 +7,8 @@
 /* Hallmark · answered F15 · the hero and the contact band keep a wider gap between text and picture; every gallery and grid uses --gap-columns */
 /* Hallmark · dismissed 25 · the blockquote is one sentence of eleven words, set large as a pull quote */
 /* Hallmark · waive 8 · nine cases share one head-then-gallery skeleton, each gallery composed differently · a portfolio of villas is read project by project */
-@import url("./tokens.css");
-@import url("./base.css");
+@import url("./tokens.css?v=20261203b");
+@import url("./base.css?v=20261203b");
 
 :root {
   --color-paper: oklch(99.2% 0.003 86); --color-paper-2: oklch(96.4% 0.006 86); --color-paper-3: oklch(93% 0.008 84);
