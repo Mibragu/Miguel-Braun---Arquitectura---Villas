@@ -18,6 +18,7 @@
   --color-scrim: oklch(14% 0.006 60 / 0.94); --color-plan-dark: oklch(12% 0.004 60);
   --font-display: Georgia, "Times New Roman", serif; --font-body: Georgia, "Times New Roman", serif;
   --display-weight: 400; --tracking-display: -0.012em; --rule-heavy: 2px;
+  --font-ui: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --nav-h: 76px;
   --h-xl: clamp(320px, 50vw, 760px); --h-l: clamp(300px, 40vw, 620px); --h-m: clamp(260px, 31vw, 480px);
 }
@@ -200,7 +201,10 @@ html:not(.js) .clip__toggle { display: none; }
 .colophon { padding-block: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); }
 .colophon__in { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-xl); align-items: center; }
 .colophon img { width: 72px; height: auto; aspect-ratio: 404 / 457; object-fit: contain; align-self: center; justify-self: start; }
-.colophon p { max-width: 70ch; font-size: var(--text-sm); color: var(--color-muted); }
+.colophon__text { display: grid; gap: var(--space-sm); }
+.colophon .slogan { max-width: 30ch; font-family: var(--font-body); font-size: var(--text-2xl); line-height: 1.2; color: var(--color-ink); text-wrap: balance; }
+.colophon .slogan__sub { max-width: 60ch; font-family: var(--font-ui); font-size: var(--text-sm); letter-spacing: 0; color: var(--color-muted); }
+@media (max-width: 40rem) { .colophon .slogan { font-size: var(--text-xl); } }
 .colophon a { font-size: var(--text-sm); white-space: nowrap; }
 
 /* lightbox */
